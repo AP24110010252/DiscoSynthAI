@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiscoSynth AI | Legal Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <div>
+                <h2>DiscoSynth <span>AI</span></h2>
+                <small>LEGAL INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="generator">
+                <span>✦</span> Synthetic Data
+            </a>
+            <a href="#" class="nav-link" data-page="classifier">
+                <span>◈</span> AI Classification
+            </a>
+            <a href="#" class="nav-link" data-page="batch">
+                <span>▤</span> Batch Classification
+            </a>
+            <a href="#" class="nav-link" data-page="analytics">
+                <span>▥</span> Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="server-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Status</strong>
+                    <small id="serverStatus">Checking server...</small>
+                </div>
+            </div>
+            <p>DiscoSynth AI v1.0</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Dashboard</h2>
+                <p>Welcome to your legal intelligence workspace.</p>
+            </div>
+            <div class="topbar-right">
+                <div class="profile">
+                    <div class="avatar">DA</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="welcome-label">AI-POWERED LEGAL DATA PLATFORM</span>
+                    <h1>Welcome to DiscoSynth AI</h1>
+                    <p>
+                        Generate synthetic legal metadata, classify
+                        documents and explore intelligent analytics.
+                    </p>
+                    <button class="primary-btn"
+                        onclick="showPage('generator')">
+                        Generate Synthetic Data →
+                    </button>
+                </div>
+                <div class="welcome-art">⚖</div>
+            </div>
+
+            <div class="section-heading">
+                <h3>Overview</h3>
+                <span>Live workspace statistics</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">▤</div>
+                    <p>Total Records</p>
+                    <h2 id="totalRecords">0</h2>
+                    <small>Generated metadata</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Relevant Documents</p>
+                    <h2 id="relevantCount">0</h2>
+                    <small>AI classified</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◈</div>
+                    <p>Not Relevant</p>
+                    <h2 id="notRelevantCount">0</h2>
+                    <small>AI classified</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">✦</div>
+                    <p>AI Model</p>
+                    <h2>Random Forest</h2>
+                    <small>300 estimators</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Classification Overview</h3>
+                    </div>
+                    <canvas id="overviewChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+
+                    <button class="action-btn"
+                        onclick="showPage('generator')">
+                        ✦ Generate Synthetic Data
+                    </button>
+
+                    <button class="action-btn"
+                        onclick="showPage('classifier')">
+                        ◈ Classify a Document
+                    </button>
+
+                    <button class="action-btn"
+                        onclick="showPage('batch')">
+                        ▤ Batch CSV Classification
+                    </button>
+
+                    <button class="action-btn"
+                        onclick="showPage('analytics')">
+                        ▥ View Analytics
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SYNTHETIC DATA GENERATOR -->
+        <section class="page" id="generator">
+            <div class="page-intro">
+                <h1>Synthetic Data Generator</h1>
+                <p>Generate artificial legal metadata for analysis and model testing.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Generate Legal Metadata</h3>
+
+                <form id="generatorForm">
+                    <label for="recordCount">Number of Records</label>
+                    <input type="number" id="recordCount"
+                        min="10" max="1000" value="100" required>
+
+                    <p class="helper">
+                        You can generate between 10 and 1,000 records.
+                    </p>
+
+                    <button type="submit" class="primary-btn">
+                        ✦ Generate Data
+                    </button>
+                </form>
+
+                <div id="generatorResult" class="result-box hidden"></div>
+                <div id="generatorTable"></div>
+            </div>
+        </section>
+
+        <!-- SINGLE DOCUMENT CLASSIFIER -->
+        <section class="page" id="classifier">
+            <div class="page-intro">
+                <h1>AI Document Classification</h1>
+                <p>Classify legal metadata using the trained Random Forest model.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Document Information</h3>
+
+                <form id="classifierForm">
+                    <div class="form-grid">
+
+                        <div>
+                            <label for="documentType">Document Type</label>
+                            <select id="documentType" required>
+                                <option value="Contract">Contract</option>
+                                <option value="Email" selected>Email</option>
+                                <option value="Court Filing">Court Filing</option>
+                                <option value="Financial Record">Financial Record</option>
+                                <option value="Legal Notice">Legal Notice</option>
+                                <option value="Evidence">Evidence</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="confidentiality">Confidentiality</label>
+                            <select id="confidentiality" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="keywords">Legal Keywords</label>
+                            <input type="text" id="keywords"
+                                placeholder="agreement, court, payment"
+                                value="court" required>
+                        </div>
+
+                        <div>
+                            <label for="fileSize">File Size (KB)</label>
+                            <input type="number" id="fileSize"
+                                value="500" min="1" max="100000" required>
+                        </div>
+
+                        <div>
+                            <label for="caseRelated">Case Related</label>
+                            <select id="caseRelated" required>
+                                <option value="yes" selected>Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="privilegeFlag">Privilege Flag</label>
+                            <select id="privilegeFlag" required>
+                                <option value="no">No</option>
+                                <option value="yes" selected>Yes</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        ◈ Classify Document
+                    </button>
+                </form>
+
+                <div id="classificationResult" class="result-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- BATCH CLASSIFICATION -->
+        <section class="page" id="batch">
+            <div class="page-intro">
+                <h1>Batch Classification</h1>
+                <p>Upload a CSV file to classify multiple legal records.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Upload CSV Dataset</h3>
+
+                <div class="upload-area">
+                    <div class="upload-icon">⇧</div>
+                    <h3>Upload your CSV file</h3>
+                    <p>Select a CSV containing the six required model features.</p>
+
+                    <input type="file" id="csvFile" accept=".csv">
+                </div>
+
+                <button id="batchBtn" class="primary-btn" type="button">
+                    Start Batch Classification
+                </button>
+
+                <div id="batchResult" class="result-box hidden"></div>
+                <div id="batchTable"></div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="page" id="analytics">
+            <div class="page-intro">
+                <h1>Analytics Dashboard</h1>
+                <p>Explore synthetic legal document classification statistics.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Records</p>
+                    <h2 id="analyticsTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Relevant</p>
+                    <h2 id="analyticsRelevant">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Not Relevant</p>
+                    <h2 id="analyticsNotRelevant">0</h2>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Classification Distribution</h3>
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+
+                <div class="panel">
+                    <h3>Document Type Distribution</h3>
+                    <canvas id="documentChart"></canvas>
+                </div>
+            </div>
+
+            <button class="primary-btn" id="refreshAnalytics">
+                Refresh Analytics
+            </button>
+        </section>
+
+        <footer>
+            <p>© 2026 DiscoSynth AI | Synthetic Legal Intelligence Platform</p>
+            <small>For research and demonstration purposes.</small>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

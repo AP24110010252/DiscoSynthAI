@@ -1,0 +1,101 @@
+Document_ID,Document_Type,Sender,Recipient,Date,Confidentiality,Keywords,File_Size_KB,Case_Related,Privilege_Flag,Classification
+DOC0001,Email,roger24@example.org,randy05@example.com,2024-10-16,High,"discussion, client, communication",904,False,False,Not Relevant
+DOC0002,Court Filing,crystalhunt@example.org,pburke@example.org,2026-07-06,Low,"petition, hearing, judgment",2622,True,False,Relevant
+DOC0003,Email,ashley82@example.net,umurphy@example.com,2026-08-30,Medium,"negotiation, discussion, client",271,True,False,Relevant
+DOC0004,Email,imontgomery@example.net,sarahmoore@example.com,2024-11-04,Low,"approval, negotiation, communication",3942,False,False,Not Relevant
+DOC0005,Court Filing,msimpson@example.org,sanchezstacy@example.net,2024-12-20,High,"petition, judgment, hearing",1140,True,False,Relevant
+DOC0006,Contract,michaelflowers@example.org,wellsandrew@example.org,2026-03-15,High,"signature, agreement, payment",2590,True,False,Relevant
+DOC0007,Contract,glenn92@example.com,amy75@example.org,2024-08-21,Medium,"signature, payment, obligation",1905,False,False,Not Relevant
+DOC0008,Email,cooperedward@example.net,breanna42@example.org,2026-08-19,Low,"discussion, negotiation, client",2462,True,False,Relevant
+DOC0009,Court Filing,lrios@example.org,nsimpson@example.org,2025-08-23,Low,"petition, court, judgment",305,True,False,Relevant
+DOC0010,Financial Record,emendez@example.org,jack27@example.com,2026-05-17,Medium,"account, payment, transaction",2630,False,False,Not Relevant
+DOC0011,Legal Notice,harriskatie@example.net,samuelrivera@example.net,2024-05-24,High,"compliance, notice, claim",4333,True,False,Relevant
+DOC0012,Contract,joseph87@example.org,martinezdevin@example.net,2025-11-01,High,"liability, agreement, payment",4143,True,False,Relevant
+DOC0013,Evidence,lisaleonard@example.net,denise79@example.org,2024-12-11,Low,"proof, witness, statement",1173,True,False,Relevant
+DOC0014,Court Filing,robert13@example.net,stephanieschroeder@example.org,2026-05-21,High,"lawsuit, court, hearing",1068,True,False,Relevant
+DOC0015,Court Filing,ghammond@example.com,xbrown@example.org,2026-08-29,High,"hearing, petition, lawsuit",3890,True,False,Relevant
+DOC0016,Legal Notice,kurt32@example.com,stephanie68@example.com,2025-01-23,High,"dispute, claim, compliance",1839,True,False,Relevant
+DOC0017,Court Filing,parkerbonnie@example.org,fbaker@example.com,2024-12-12,Low,"judgment, petition, lawsuit",2354,True,False,Relevant
+DOC0018,Court Filing,seth21@example.com,vaughanjessica@example.net,2026-05-18,High,"court, petition, hearing",4695,True,False,Relevant
+DOC0019,Legal Notice,stephen19@example.org,heatherthompson@example.net,2025-04-02,Medium,"compliance, dispute, legal action",2788,False,False,Relevant
+DOC0020,Evidence,williamsdavid@example.com,rcarlson@example.net,2024-10-03,High,"witness, exhibit, investigation",3031,True,False,Relevant
+DOC0021,Email,erin29@example.com,ncarpenter@example.net,2024-05-29,High,"client, negotiation, discussion",3277,True,False,Relevant
+DOC0022,Court Filing,jessica96@example.com,pbailey@example.com,2025-01-26,High,"hearing, lawsuit, petition",2971,True,False,Relevant
+DOC0023,Evidence,justin03@example.com,iwilliams@example.org,2024-10-15,High,"investigation, witness, statement",610,True,False,Relevant
+DOC0024,Financial Record,flopez@example.net,brianna00@example.com,2026-10-30,High,"payment, account, transaction",1084,True,False,Relevant
+DOC0025,Legal Notice,kristinrodriguez@example.net,brendamendoza@example.net,2025-12-20,High,"compliance, legal action, dispute",2954,True,False,Relevant
+DOC0026,Email,melindamyers@example.com,charles79@example.com,2024-04-24,Medium,"client, discussion, negotiation",4026,True,True,Not Relevant
+DOC0027,Contract,caleb13@example.com,ambercolon@example.org,2025-04-13,High,"payment, liability, agreement",2479,True,False,Relevant
+DOC0028,Email,david01@example.org,umcintyre@example.org,2026-02-16,High,"approval, negotiation, communication",3209,True,True,Not Relevant
+DOC0029,Email,christina60@example.com,gordonchristopher@example.org,2024-07-16,Medium,"discussion, negotiation, approval",1172,True,False,Relevant
+DOC0030,Evidence,stephenabbott@example.com,theresa55@example.com,2024-08-28,High,"witness, exhibit, proof",204,True,False,Relevant
+DOC0031,Financial Record,jasonrodriguez@example.org,mdavis@example.org,2025-04-03,Medium,"account, audit, transaction",4790,True,False,Relevant
+DOC0032,Legal Notice,rachel11@example.org,andersonguy@example.net,2024-01-11,Medium,"notice, compliance, dispute",3446,True,False,Relevant
+DOC0033,Legal Notice,hkeith@example.com,elizabethhale@example.net,2023-12-21,High,"notice, claim, compliance",3190,False,False,Relevant
+DOC0034,Court Filing,rlowery@example.org,felicia46@example.net,2024-08-26,Medium,"lawsuit, court, hearing",1432,True,False,Relevant
+DOC0035,Financial Record,robert76@example.org,wmason@example.com,2024-12-15,High,"invoice, account, payment",4645,True,False,Relevant
+DOC0036,Contract,cartermary@example.net,pphillips@example.net,2026-02-20,High,"obligation, liability, payment",1501,True,False,Relevant
+DOC0037,Email,karenwillis@example.org,tzimmerman@example.com,2026-06-22,High,"communication, client, approval",2137,True,True,Not Relevant
+DOC0038,Legal Notice,qmiles@example.net,bryantdakota@example.com,2024-05-03,Low,"claim, compliance, legal action",3345,False,False,Relevant
+DOC0039,Legal Notice,theresa92@example.org,suzanne84@example.com,2025-11-17,Medium,"compliance, notice, dispute",3334,True,False,Relevant
+DOC0040,Legal Notice,howarddaniel@example.org,bryannewman@example.org,2024-02-29,Low,"dispute, legal action, compliance",4301,True,False,Relevant
+DOC0041,Email,jeremy21@example.org,benjaminlang@example.com,2026-06-03,Medium,"discussion, approval, communication",3094,True,False,Relevant
+DOC0042,Contract,brockmichelle@example.com,robin02@example.org,2025-11-07,Medium,"payment, signature, liability",4098,True,False,Relevant
+DOC0043,Court Filing,jboyd@example.com,alvarezamy@example.com,2026-04-04,Medium,"lawsuit, petition, judgment",1603,True,False,Relevant
+DOC0044,Court Filing,daniel73@example.org,jrichards@example.org,2024-03-08,High,"petition, hearing, lawsuit",3972,True,False,Relevant
+DOC0045,Court Filing,heatherdudley@example.net,robert77@example.org,2025-07-13,Medium,"lawsuit, hearing, judgment",1265,True,False,Relevant
+DOC0046,Financial Record,zthomas@example.net,zlopez@example.com,2026-07-17,High,"audit, transaction, invoice",4590,True,False,Relevant
+DOC0047,Email,imiller@example.com,sturner@example.com,2025-08-19,Low,"communication, approval, discussion",4804,False,False,Not Relevant
+DOC0048,Financial Record,marvin01@example.org,matthew73@example.com,2026-07-27,Medium,"account, payment, transaction",1015,True,False,Relevant
+DOC0049,Evidence,terrimoody@example.net,wburke@example.net,2024-04-04,Medium,"exhibit, investigation, proof",3183,True,False,Relevant
+DOC0050,Contract,lauren39@example.net,whitejoan@example.net,2024-01-20,Low,"agreement, obligation, payment",2962,True,False,Relevant
+DOC0051,Contract,powellleslie@example.com,andrew69@example.net,2025-08-03,Low,"liability, payment, obligation",4859,True,False,Relevant
+DOC0052,Evidence,alexandertyler@example.net,aharris@example.com,2025-01-17,Low,"investigation, statement, proof",618,True,False,Relevant
+DOC0053,Contract,tylerevans@example.com,michael53@example.org,2025-06-08,Medium,"liability, signature, obligation",2486,True,False,Relevant
+DOC0054,Financial Record,echambers@example.org,gregory09@example.net,2024-01-30,Low,"invoice, account, payment",4234,True,False,Relevant
+DOC0055,Email,taylorcheryl@example.net,rothjasmine@example.org,2024-12-12,High,"discussion, approval, negotiation",1835,True,True,Not Relevant
+DOC0056,Legal Notice,juliesutton@example.org,katherinejohnson@example.org,2026-03-28,Medium,"dispute, legal action, compliance",4367,False,False,Relevant
+DOC0057,Evidence,diana32@example.com,robertramos@example.org,2025-11-22,Low,"proof, statement, investigation",1457,True,False,Relevant
+DOC0058,Evidence,ewells@example.net,bbyrd@example.com,2024-04-05,High,"witness, statement, proof",1410,True,False,Relevant
+DOC0059,Financial Record,lindawalker@example.net,amber49@example.org,2024-08-01,High,"payment, transaction, account",4903,True,False,Relevant
+DOC0060,Court Filing,aaronmoss@example.net,stephaniewilliams@example.com,2026-06-16,Medium,"petition, lawsuit, court",1882,True,False,Relevant
+DOC0061,Email,iriley@example.net,fhenry@example.net,2024-08-15,High,"client, negotiation, communication",4106,True,True,Not Relevant
+DOC0062,Court Filing,mooremelissa@example.com,jamie85@example.net,2025-09-05,Low,"lawsuit, petition, court",1593,True,False,Relevant
+DOC0063,Legal Notice,burnsangela@example.org,heidi20@example.org,2024-09-04,Medium,"dispute, claim, notice",1358,True,False,Relevant
+DOC0064,Court Filing,yrobertson@example.net,xmason@example.net,2025-10-25,High,"hearing, judgment, court",4227,True,False,Relevant
+DOC0065,Court Filing,barneszachary@example.net,nathan73@example.com,2024-08-26,Medium,"court, hearing, judgment",1286,True,False,Relevant
+DOC0066,Contract,kylethomas@example.com,gallaghermarcus@example.org,2024-10-20,Low,"liability, obligation, signature",3197,True,False,Relevant
+DOC0067,Court Filing,patriciaroach@example.com,jenniferherrera@example.net,2024-09-02,Medium,"judgment, court, lawsuit",2336,True,False,Relevant
+DOC0068,Contract,xbarron@example.net,sullivanjoseph@example.com,2025-03-29,Low,"agreement, liability, payment",1889,True,False,Relevant
+DOC0069,Legal Notice,michael33@example.com,adam77@example.org,2026-01-29,Medium,"claim, compliance, legal action",876,True,False,Relevant
+DOC0070,Contract,cdixon@example.com,nichole75@example.net,2023-12-31,Low,"obligation, liability, signature",3780,False,False,Not Relevant
+DOC0071,Email,jroach@example.org,christophercain@example.com,2024-05-14,Medium,"approval, client, discussion",1994,True,False,Relevant
+DOC0072,Financial Record,lmiller@example.net,ihernandez@example.com,2025-02-01,Medium,"account, invoice, audit",4983,False,False,Not Relevant
+DOC0073,Financial Record,nataliemitchell@example.net,jcook@example.net,2026-05-08,High,"invoice, transaction, account",1918,True,False,Relevant
+DOC0074,Evidence,samuel07@example.com,yleonard@example.com,2025-12-01,High,"exhibit, witness, proof",4134,True,False,Relevant
+DOC0075,Financial Record,gsmith@example.com,arroyomatthew@example.net,2024-06-08,High,"transaction, audit, payment",488,True,False,Relevant
+DOC0076,Court Filing,lisarogers@example.net,kelly05@example.com,2025-05-17,Medium,"lawsuit, judgment, petition",562,True,False,Relevant
+DOC0077,Court Filing,owensjoshua@example.org,greenangela@example.org,2025-01-13,High,"judgment, hearing, lawsuit",3788,True,False,Relevant
+DOC0078,Court Filing,tjones@example.org,martinalex@example.org,2026-01-08,Medium,"court, judgment, lawsuit",2055,True,False,Relevant
+DOC0079,Financial Record,gabrielsilva@example.org,valerie77@example.net,2025-04-22,High,"account, transaction, payment",1178,True,False,Relevant
+DOC0080,Financial Record,kenneth24@example.com,andres43@example.com,2025-09-07,High,"payment, transaction, audit",3354,True,False,Relevant
+DOC0081,Email,samanthawelch@example.com,fgalvan@example.net,2025-01-18,Low,"client, approval, negotiation",918,True,False,Relevant
+DOC0082,Court Filing,ballanthony@example.com,amandahamilton@example.net,2025-04-19,Low,"lawsuit, hearing, judgment",1383,True,False,Relevant
+DOC0083,Court Filing,zgonzales@example.net,brandonlloyd@example.org,2025-11-01,High,"judgment, petition, court",3202,True,False,Relevant
+DOC0084,Court Filing,jeffrey33@example.com,lisa41@example.net,2025-05-28,High,"court, lawsuit, petition",3809,True,False,Relevant
+DOC0085,Evidence,candice94@example.com,andersondaniel@example.net,2024-03-09,Low,"investigation, statement, exhibit",1602,False,False,Relevant
+DOC0086,Contract,johnsonstephanie@example.net,jenniferboyd@example.net,2025-06-07,High,"agreement, signature, liability",2621,True,False,Relevant
+DOC0087,Contract,brandonjackson@example.net,andrewswilliam@example.net,2026-11-22,Low,"liability, obligation, signature",3563,True,False,Relevant
+DOC0088,Evidence,rebeccajames@example.com,christophertaylor@example.org,2026-10-23,Medium,"investigation, statement, proof",2057,True,False,Relevant
+DOC0089,Contract,jason07@example.org,maryjones@example.com,2024-01-15,Low,"payment, obligation, signature",2213,True,False,Relevant
+DOC0090,Court Filing,robertfields@example.com,slowe@example.com,2026-02-19,High,"court, lawsuit, petition",4613,True,False,Relevant
+DOC0091,Financial Record,wilsonmadeline@example.org,waltersdaniel@example.net,2025-08-30,Medium,"payment, invoice, transaction",1858,True,False,Relevant
+DOC0092,Contract,hernandezeric@example.com,joseph42@example.com,2024-01-05,Low,"liability, payment, agreement",610,True,False,Relevant
+DOC0093,Contract,taylor09@example.com,chill@example.com,2024-06-11,High,"obligation, signature, agreement",4333,True,False,Relevant
+DOC0094,Legal Notice,handerson@example.com,zacharydixon@example.com,2024-06-25,Medium,"legal action, dispute, notice",2482,False,False,Relevant
+DOC0095,Legal Notice,gnelson@example.net,emily42@example.com,2026-10-29,Low,"claim, compliance, dispute",707,True,False,Relevant
+DOC0096,Contract,sjackson@example.org,brooksscott@example.org,2024-03-10,Medium,"liability, agreement, obligation",3418,True,False,Relevant
+DOC0097,Contract,emmamartin@example.com,gmiddleton@example.org,2023-12-30,Low,"obligation, liability, payment",3595,True,False,Relevant
+DOC0098,Financial Record,petersonsavannah@example.net,jessica82@example.net,2026-10-02,Low,"invoice, audit, payment",4704,False,False,Not Relevant
+DOC0099,Evidence,jacobspamela@example.org,jonathanrice@example.net,2025-05-19,Low,"statement, proof, exhibit",3924,True,False,Relevant
+DOC0100,Email,gonzalezlisa@example.net,taylorkennedy@example.net,2026-03-13,Low,"approval, client, communication",1213,True,False,Relevant

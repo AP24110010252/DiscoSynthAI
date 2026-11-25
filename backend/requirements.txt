@@ -1,0 +1,8 @@
+flask
+flask-cors
+pandas
+numpy
+faker
+scikit-learn
+joblib
+gunicorn
