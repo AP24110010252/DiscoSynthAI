@@ -6,3 +6,6 @@ faker
 scikit-learn
 joblib
 gunicorn
+requests
+python-dotenv
+openai

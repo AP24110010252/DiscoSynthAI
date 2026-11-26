@@ -1,16 +1,25 @@
+
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Virtual environment
+# Virtual environments
 venv/
 backend/venv/
+.venv/
 
 # Generated files
 backend/outputs/*.csv
+backend/outputs/*.png
+
+# Environment variables - never upload API keys
+.env
+backend/.env
 
 # macOS
 .DS_Store
 
-# Environment variables
-.env
+# IDE
+.vscode/

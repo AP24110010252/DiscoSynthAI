@@ -28,17 +28,25 @@
             <a href="#" class="nav-link active" data-page="dashboard">
                 <span>▦</span> Dashboard
             </a>
+
             <a href="#" class="nav-link" data-page="generator">
                 <span>✦</span> Synthetic Data
             </a>
+
             <a href="#" class="nav-link" data-page="classifier">
                 <span>◈</span> AI Classification
             </a>
+
             <a href="#" class="nav-link" data-page="batch">
                 <span>▤</span> Batch Classification
             </a>
+
             <a href="#" class="nav-link" data-page="analytics">
                 <span>▥</span> Analytics
+            </a>
+
+            <a href="#" class="nav-link" data-page="image-generator">
+                <span>✦</span> AI Image Generator
             </a>
         </nav>
 
@@ -62,6 +70,7 @@
                 <h2 id="pageTitle">Dashboard</h2>
                 <p>Welcome to your legal intelligence workspace.</p>
             </div>
+
             <div class="topbar-right">
                 <div class="profile">
                     <div class="avatar">DA</div>
@@ -78,17 +87,23 @@
 
             <div class="welcome-card">
                 <div>
-                    <span class="welcome-label">AI-POWERED LEGAL DATA PLATFORM</span>
+                    <span class="welcome-label">
+                        AI-POWERED LEGAL DATA PLATFORM
+                    </span>
+
                     <h1>Welcome to DiscoSynth AI</h1>
+
                     <p>
                         Generate synthetic legal metadata, classify
                         documents and explore intelligent analytics.
                     </p>
+
                     <button class="primary-btn"
                         onclick="showPage('generator')">
                         Generate Synthetic Data →
                     </button>
                 </div>
+
                 <div class="welcome-art">⚖</div>
             </div>
 
@@ -98,6 +113,7 @@
             </div>
 
             <div class="stats-grid">
+
                 <div class="stat-card">
                     <div class="stat-icon blue">▤</div>
                     <p>Total Records</p>
@@ -122,12 +138,14 @@
                 <div class="stat-card">
                     <div class="stat-icon purple">✦</div>
                     <p>AI Model</p>
-                    <h2>Random Forest</h2>
-                    <small>300 estimators</small>
+                    <h2>Gen AI (LLM)</h2>
+                    <small>gpt-4o-mini</small>
                 </div>
+
             </div>
 
             <div class="content-grid">
+
                 <div class="panel">
                     <div class="panel-header">
                         <h3>Classification Overview</h3>
@@ -159,24 +177,42 @@
                         onclick="showPage('analytics')">
                         ▥ View Analytics
                     </button>
+
+                    <button class="action-btn"
+                        onclick="showPage('image-generator')">
+                        ✦ Generate AI Images
+                    </button>
                 </div>
+
             </div>
         </section>
 
         <!-- SYNTHETIC DATA GENERATOR -->
         <section class="page" id="generator">
+
             <div class="page-intro">
                 <h1>Synthetic Data Generator</h1>
-                <p>Generate artificial legal metadata for analysis and model testing.</p>
+                <p>
+                    Generate artificial legal metadata for analysis
+                    and model testing.
+                </p>
             </div>
 
             <div class="panel form-panel">
                 <h3>Generate Legal Metadata</h3>
 
                 <form id="generatorForm">
-                    <label for="recordCount">Number of Records</label>
-                    <input type="number" id="recordCount"
-                        min="10" max="1000" value="100" required>
+
+                    <label for="recordCount">
+                        Number of Records
+                    </label>
+
+                    <input type="number"
+                        id="recordCount"
+                        min="10"
+                        max="1000"
+                        value="100"
+                        required>
 
                     <p class="helper">
                         You can generate between 10 and 1,000 records.
@@ -185,28 +221,39 @@
                     <button type="submit" class="primary-btn">
                         ✦ Generate Data
                     </button>
+
                 </form>
 
-                <div id="generatorResult" class="result-box hidden"></div>
+                <div id="generatorResult"
+                    class="result-box hidden"></div>
+
                 <div id="generatorTable"></div>
             </div>
         </section>
 
         <!-- SINGLE DOCUMENT CLASSIFIER -->
         <section class="page" id="classifier">
+
             <div class="page-intro">
                 <h1>AI Document Classification</h1>
-                <p>Classify legal metadata using the trained Random Forest model.</p>
+                <p>
+                    Classify legal metadata using the trained
+                    Generative AI (LLM) model.
+                </p>
             </div>
 
             <div class="panel form-panel">
                 <h3>Document Information</h3>
 
                 <form id="classifierForm">
+
                     <div class="form-grid">
 
                         <div>
-                            <label for="documentType">Document Type</label>
+                            <label for="documentType">
+                                Document Type
+                            </label>
+
                             <select id="documentType" required>
                                 <option value="Contract">Contract</option>
                                 <option value="Email" selected>Email</option>
@@ -218,7 +265,10 @@
                         </div>
 
                         <div>
-                            <label for="confidentiality">Confidentiality</label>
+                            <label for="confidentiality">
+                                Confidentiality
+                            </label>
+
                             <select id="confidentiality" required>
                                 <option value="Low">Low</option>
                                 <option value="Medium" selected>Medium</option>
@@ -228,19 +278,28 @@
 
                         <div>
                             <label for="keywords">Legal Keywords</label>
-                            <input type="text" id="keywords"
+
+                            <input type="text"
+                                id="keywords"
                                 placeholder="agreement, court, payment"
-                                value="court" required>
+                                value="court"
+                                required>
                         </div>
 
                         <div>
                             <label for="fileSize">File Size (KB)</label>
-                            <input type="number" id="fileSize"
-                                value="500" min="1" max="100000" required>
+
+                            <input type="number"
+                                id="fileSize"
+                                value="500"
+                                min="1"
+                                max="100000"
+                                required>
                         </div>
 
                         <div>
                             <label for="caseRelated">Case Related</label>
+
                             <select id="caseRelated" required>
                                 <option value="yes" selected>Yes</option>
                                 <option value="no">No</option>
@@ -248,7 +307,10 @@
                         </div>
 
                         <div>
-                            <label for="privilegeFlag">Privilege Flag</label>
+                            <label for="privilegeFlag">
+                                Privilege Flag
+                            </label>
+
                             <select id="privilegeFlag" required>
                                 <option value="no">No</option>
                                 <option value="yes" selected>Yes</option>
@@ -260,17 +322,22 @@
                     <button type="submit" class="primary-btn">
                         ◈ Classify Document
                     </button>
+
                 </form>
 
-                <div id="classificationResult" class="result-box hidden"></div>
+                <div id="classificationResult"
+                    class="result-box hidden"></div>
             </div>
         </section>
 
         <!-- BATCH CLASSIFICATION -->
         <section class="page" id="batch">
+
             <div class="page-intro">
                 <h1>Batch Classification</h1>
-                <p>Upload a CSV file to classify multiple legal records.</p>
+                <p>
+                    Upload a CSV file to classify multiple legal records.
+                </p>
             </div>
 
             <div class="panel form-panel">
@@ -278,29 +345,45 @@
 
                 <div class="upload-area">
                     <div class="upload-icon">⇧</div>
-                    <h3>Upload your CSV file</h3>
-                    <p>Select a CSV containing the six required model features.</p>
 
-                    <input type="file" id="csvFile" accept=".csv">
+                    <h3>Upload your CSV file</h3>
+
+                    <p>
+                        Select a CSV containing the six required
+                        model features.
+                    </p>
+
+                    <input type="file"
+                        id="csvFile"
+                        accept=".csv">
                 </div>
 
-                <button id="batchBtn" class="primary-btn" type="button">
+                <button id="batchBtn"
+                    class="primary-btn"
+                    type="button">
                     Start Batch Classification
                 </button>
 
-                <div id="batchResult" class="result-box hidden"></div>
+                <div id="batchResult"
+                    class="result-box hidden"></div>
+
                 <div id="batchTable"></div>
             </div>
         </section>
 
         <!-- ANALYTICS -->
         <section class="page" id="analytics">
+
             <div class="page-intro">
                 <h1>Analytics Dashboard</h1>
-                <p>Explore synthetic legal document classification statistics.</p>
+                <p>
+                    Explore synthetic legal document
+                    classification statistics.
+                </p>
             </div>
 
             <div class="stats-grid">
+
                 <div class="stat-card">
                     <p>Total Records</p>
                     <h2 id="analyticsTotal">0</h2>
@@ -315,9 +398,11 @@
                     <p>Not Relevant</p>
                     <h2 id="analyticsNotRelevant">0</h2>
                 </div>
+
             </div>
 
             <div class="content-grid">
+
                 <div class="panel">
                     <h3>Classification Distribution</h3>
                     <canvas id="analyticsChart"></canvas>
@@ -327,16 +412,99 @@
                     <h3>Document Type Distribution</h3>
                     <canvas id="documentChart"></canvas>
                 </div>
+
             </div>
 
             <button class="primary-btn" id="refreshAnalytics">
                 Refresh Analytics
             </button>
+
         </section>
 
+        <!-- STABILITY AI IMAGE GENERATOR -->
+        <section class="page" id="image-generator">
+
+            <div class="page-intro">
+                <h1>AI Image Generator</h1>
+
+                <p>
+                    Create images from text descriptions using
+                    Stability AI Generative AI.
+                </p>
+            </div>
+
+            <div class="panel form-panel">
+
+                <h3>Generate an AI Image</h3>
+
+                <form id="imageGeneratorForm">
+
+                    <label for="imagePrompt">
+                        Describe the Image You Want
+                    </label>
+
+                    <textarea
+                        id="imagePrompt"
+                        rows="5"
+                        placeholder="Example: A futuristic legal technology workspace with digital documents, artificial intelligence and a balanced justice scale..."
+                        required
+                    ></textarea>
+
+                    <p class="helper">
+                        Enter a detailed description to generate
+                        your image.
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        id="generateImageBtn"
+                    >
+                        ✦ Generate Image
+                    </button>
+
+                </form>
+
+                <div
+                    id="imageGeneratorResult"
+                    class="result-box hidden"
+                ></div>
+
+                <div id="generatedImageContainer" class="hidden">
+
+                    <h3>Generated Image</h3>
+
+                    <img
+                        id="generatedImage"
+                        alt="AI generated image"
+                        style="width:100%; max-width:700px; border-radius:12px;"
+                    >
+
+                    <br><br>
+
+                    <a
+                        id="downloadGeneratedImage"
+                        class="primary-btn"
+                        download="DiscoSynthAI_Generated_Image.png"
+                    >
+                        Download Image
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
         <footer>
-            <p>© 2026 DiscoSynth AI | Synthetic Legal Intelligence Platform</p>
-            <small>For research and demonstration purposes.</small>
+            <p>
+                © 2026 DiscoSynth AI |
+                Synthetic Legal Intelligence Platform
+            </p>
+
+            <small>
+                For research and demonstration purposes.
+            </small>
         </footer>
 
     </main>

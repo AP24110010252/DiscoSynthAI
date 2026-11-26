@@ -1,11 +1,12 @@
 
 import os
 import uuid
-import json
-import joblib
 import pandas as pd
+import requests
 
 from pathlib import Path
+from dotenv import load_dotenv
+
 from flask import (
     Flask,
     request,
@@ -13,10 +14,12 @@ from flask import (
     send_file,
     send_from_directory
 )
+
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
 from data_generator import generate_synthetic_data
+from model import GenAIClassifier
 
 
 # =====================================
@@ -27,10 +30,16 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 
-MODEL_PATH = BASE_DIR / "models" / "DiscoSynth_AI_Model.pkl"
+MODEL_DIR = BASE_DIR / "models"
 OUTPUT_DIR = BASE_DIR / "outputs"
 
 OUTPUT_DIR.mkdir(exist_ok=True)
+MODEL_DIR.mkdir(exist_ok=True)
+
+# Load environment variables
+load_dotenv(BASE_DIR / ".env")
+
+STABILITY_API_KEY = os.getenv("STABILITY_API_KEY")
 
 app = Flask(__name__)
 CORS(app)
@@ -55,16 +64,18 @@ DOCUMENT_TYPES = [
     "Evidence"
 ]
 
-# Load trained AI model
-if not MODEL_PATH.exists():
-    raise FileNotFoundError(
-        "AI model not found. Run python3 model.py first."
-    )
 
-model = joblib.load(MODEL_PATH)
+# Load Generative AI classifier
+model = GenAIClassifier()
+model.fit(pd.DataFrame(columns=FEATURES))
 
 print("DiscoSynth AI backend started!")
-print("Random Forest model loaded successfully!")
+print("Generative AI classifier loaded successfully!")
+
+if STABILITY_API_KEY:
+    print("Stability AI API key loaded successfully!")
+else:
+    print("Warning: Stability AI API key not configured.")
 
 
 # =====================================
@@ -97,7 +108,10 @@ def health():
     return jsonify({
         "status": "success",
         "message": "DiscoSynth AI backend is running",
-        "model": "Random Forest Classifier"
+        "models": [
+            "Generative AI (LLM) Classifier",
+            "Stability AI Stable Image Core"
+        ]
     })
 
 
@@ -121,7 +135,6 @@ def generate_data():
 
         generated = generate_synthetic_data(number)
 
-        # Use the trained AI model for predictions
         features = generated[FEATURES].copy()
 
         generated["Classification"] = model.predict(features)
@@ -135,7 +148,6 @@ def generate_data():
         )
 
         filename = f"generated_{uuid.uuid4().hex[:8]}.csv"
-
         file_path = OUTPUT_DIR / filename
 
         generated.to_csv(file_path, index=False)
@@ -170,10 +182,8 @@ def classify_document():
     try:
         data = request.get_json(silent=True) or {}
 
-        required = FEATURES
-
         missing = [
-            field for field in required
+            field for field in FEATURES
             if field not in data
         ]
 
@@ -215,8 +225,7 @@ def classify_document():
         }])
 
         prediction = model.predict(sample)[0]
-
-        probabilities = model.predict_proba(sample)[0]
+        probabilities = model.predict_proba(sample).iloc[0].tolist()
 
         confidence = float(max(probabilities) * 100)
 
@@ -250,11 +259,9 @@ def classify_document():
 def analytics():
 
     try:
-        # Generate a synthetic dataset for analytics
         df = generate_synthetic_data(1000)
 
         features = df[FEATURES].copy()
-
         predictions = model.predict(features)
 
         df["Classification"] = predictions
@@ -342,7 +349,6 @@ def batch_classification():
         df["Predicted_Classification"] = predictions
 
         filename = f"batch_{uuid.uuid4().hex[:8]}.csv"
-
         file_path = OUTPUT_DIR / filename
 
         df.to_csv(file_path, index=False)
@@ -376,17 +382,139 @@ def batch_classification():
 
 
 # =====================================
-# 8. DOWNLOAD CSV RESULTS
+# 8. GENERATIVE AI - STABILITY AI
+# =====================================
+
+@app.route("/api/generate-image", methods=["POST"])
+def generate_image():
+
+    try:
+        if not STABILITY_API_KEY:
+            return jsonify({
+                "status": "error",
+                "message": "Stability AI API key is not configured."
+            }), 500
+
+        data = request.get_json(silent=True) or {}
+
+        prompt = str(data.get("prompt", "")).strip()
+
+        if not prompt:
+            return jsonify({
+                "status": "error",
+                "message": "Please enter an image prompt."
+            }), 400
+
+        if len(prompt) > 2000:
+            return jsonify({
+                "status": "error",
+                "message": "Prompt must be under 2000 characters."
+            }), 400
+
+        response = requests.post(
+            "https://api.stability.ai/v2beta/stable-image/generate/core",
+
+            headers={
+                "Authorization": f"Bearer {STABILITY_API_KEY}",
+                "Accept": "image/*"
+            },
+
+            files={
+                "none": (None, "")
+            },
+
+            data={
+                "prompt": prompt,
+                "output_format": "png"
+            },
+
+            timeout=120
+        )
+
+        if response.status_code != 200:
+            return jsonify({
+                "status": "error",
+                "message": "Stability AI error: " + response.text[:1000]
+            }), response.status_code
+
+        if not response.headers.get(
+            "Content-Type", ""
+        ).startswith("image/"):
+
+            return jsonify({
+                "status": "error",
+                "message": "The AI did not return a valid image."
+            }), 502
+
+        filename = f"ai_image_{uuid.uuid4().hex[:10]}.png"
+
+        image_path = OUTPUT_DIR / filename
+
+        with open(image_path, "wb") as image_file:
+            image_file.write(response.content)
+
+        return jsonify({
+            "status": "success",
+            "message": "Image generated successfully!",
+            "image_url": f"/api/generated-image/{filename}",
+            "filename": filename
+        })
+
+    except requests.RequestException as e:
+
+        return jsonify({
+            "status": "error",
+            "message": f"Stability AI connection failed: {str(e)}"
+        }), 502
+
+    except Exception as e:
+
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        }), 500
+
+
+# =====================================
+# 9. VIEW GENERATED IMAGES
+# =====================================
+
+@app.route("/api/generated-image/<filename>", methods=["GET"])
+def view_generated_image(filename):
+
+    safe_name = secure_filename(filename)
+
+    if not safe_name.startswith("ai_image_"):
+        return jsonify({
+            "status": "error",
+            "message": "Invalid image filename."
+        }), 400
+
+    image_path = OUTPUT_DIR / safe_name
+
+    if not image_path.is_file():
+        return jsonify({
+            "status": "error",
+            "message": "Image not found."
+        }), 404
+
+    return send_file(
+        image_path,
+        mimetype="image/png"
+    )
+
+
+# =====================================
+# 10. DOWNLOAD CSV RESULTS
 # =====================================
 
 @app.route("/api/download/<filename>", methods=["GET"])
 def download_file(filename):
 
     safe_name = secure_filename(filename)
-
     file_path = OUTPUT_DIR / safe_name
 
-    if not file_path.is_file():
+    if not file_path.is_file() or not safe_name.endswith(".csv"):
         return jsonify({
             "status": "error",
             "message": "File not found."
@@ -400,7 +528,7 @@ def download_file(filename):
 
 
 # =====================================
-# 9. RUN FLASK SERVER
+# 11. RUN FLASK SERVER
 # =====================================
 
 if __name__ == "__main__":

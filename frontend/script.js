@@ -21,7 +21,8 @@ function showPage(pageId) {
         generator: "Synthetic Data Generator",
         classifier: "Document Classifier",
         batch: "Batch Classification",
-        analytics: "Analytics"
+        analytics: "Analytics",
+        "image-generator": "AI Image Generator"
     };
 
     const title = document.getElementById("pageTitle");
@@ -66,9 +67,11 @@ function createTable(id, records) {
 
     records.forEach(record => {
         html += "<tr>";
+
         columns.forEach(col => {
             html += `<td>${record[col] ?? ""}</td>`;
         });
+
         html += "</tr>";
     });
 
@@ -112,7 +115,9 @@ if (generatorForm) {
         event.preventDefault();
 
         const button = generatorForm.querySelector("button");
-        const number = Number(document.getElementById("recordCount").value);
+        const number = Number(
+            document.getElementById("recordCount").value
+        );
 
         button.disabled = true;
         button.textContent = "Generating...";
@@ -125,7 +130,10 @@ if (generatorForm) {
             });
 
             const data = await response.json();
-            if (!response.ok) throw new Error(data.message);
+
+            if (!response.ok) {
+                throw new Error(data.message || "Generation failed.");
+            }
 
             showMessage("generatorResult", `
                 <h3>Generation Successful!</h3>
@@ -139,7 +147,11 @@ if (generatorForm) {
             loadAnalytics();
 
         } catch (error) {
-            showMessage("generatorResult", error.message || "Generation failed.", "error");
+            showMessage(
+                "generatorResult",
+                error.message || "Generation failed.",
+                "error"
+            );
         } finally {
             button.disabled = false;
             button.textContent = "Generate Data";
@@ -179,17 +191,24 @@ if (classifierForm) {
             });
 
             const data = await response.json();
-            if (!response.ok) throw new Error(data.message);
+
+            if (!response.ok) {
+                throw new Error(data.message || "Classification failed.");
+            }
 
             showMessage("classificationResult", `
                 <h3>Classification Successful!</h3>
                 <p><strong>Prediction:</strong> ${data.prediction}</p>
                 <p><strong>Confidence:</strong> ${data.confidence}%</p>
-                <p>${data.message}</p>
+                <p>${data.message || ""}</p>
             `);
 
         } catch (error) {
-            showMessage("classificationResult", error.message || "Classification failed.", "error");
+            showMessage(
+                "classificationResult",
+                error.message || "Classification failed.",
+                "error"
+            );
         } finally {
             button.disabled = false;
             button.textContent = "Classify Document";
@@ -208,7 +227,11 @@ if (batchButton) {
         const fileInput = document.getElementById("csvFile");
 
         if (!fileInput.files.length) {
-            showMessage("batchResult", "Please select a CSV file first.", "error");
+            showMessage(
+                "batchResult",
+                "Please select a CSV file first.",
+                "error"
+            );
             return;
         }
 
@@ -225,7 +248,10 @@ if (batchButton) {
             });
 
             const data = await response.json();
-            if (!response.ok) throw new Error(data.message);
+
+            if (!response.ok) {
+                throw new Error(data.message || "Batch processing failed.");
+            }
 
             showMessage("batchResult", `
                 <h3>Batch Classification Complete!</h3>
@@ -238,10 +264,14 @@ if (batchButton) {
             createTable("batchTable", data.records);
 
         } catch (error) {
-            showMessage("batchResult", error.message || "Batch processing failed.", "error");
+            showMessage(
+                "batchResult",
+                error.message || "Batch processing failed.",
+                "error"
+            );
         } finally {
             batchButton.disabled = false;
-            batchButton.textContent = "Classify CSV";
+            batchButton.textContent = "Start Batch Classification";
         }
     });
 }
@@ -255,7 +285,9 @@ async function loadAnalytics() {
         const response = await fetch("/api/analytics");
         const data = await response.json();
 
-        if (!response.ok) throw new Error(data.message);
+        if (!response.ok) {
+            throw new Error(data.message || "Analytics unavailable.");
+        }
 
         const classification = data.classification || {};
         const relevant = classification["Relevant"] || 0;
@@ -282,7 +314,7 @@ async function loadAnalytics() {
 }
 
 // =====================================
-// 8. COMPACT ANALYTICS CHARTS
+// 8. ANALYTICS CHARTS
 // =====================================
 
 function drawCharts(data) {
@@ -295,7 +327,14 @@ function drawCharts(data) {
     const labels = ["Relevant", "Not Relevant"];
     const values = [relevant, notRelevant];
 
-    function createChart(canvasId, previousChart, type, chartLabels, chartValues, label) {
+    function createChart(
+        canvasId,
+        previousChart,
+        type,
+        chartLabels,
+        chartValues,
+        label
+    ) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return previousChart;
 
@@ -308,9 +347,7 @@ function drawCharts(data) {
                 datasets: [{
                     label: label,
                     data: chartValues,
-                    backgroundColor: type === "doughnut"
-                        ? ["#16a34a", "#f59e0b"]
-                        : ["#16a34a", "#f59e0b"],
+                    backgroundColor: ["#16a34a", "#f59e0b"],
                     borderWidth: 1
                 }]
             },
@@ -333,19 +370,29 @@ function drawCharts(data) {
     }
 
     overviewChart = createChart(
-        "overviewChart", overviewChart, "doughnut",
-        labels, values, "Classification"
+        "overviewChart",
+        overviewChart,
+        "doughnut",
+        labels,
+        values,
+        "Classification"
     );
 
     analyticsChart = createChart(
-        "analyticsChart", analyticsChart, "bar",
-        labels, values, "Document Count"
+        "analyticsChart",
+        analyticsChart,
+        "bar",
+        labels,
+        values,
+        "Document Count"
     );
 
     const documentTypes = data.document_types || {};
 
     documentChart = createChart(
-        "documentChart", documentChart, "bar",
+        "documentChart",
+        documentChart,
+        "bar",
         Object.keys(documentTypes),
         Object.values(documentTypes),
         "Documents by Type"
@@ -363,17 +410,105 @@ if (refreshButton) {
 }
 
 // =====================================
-// 10. SIDEBAR NAVIGATION
+// 10. STABILITY AI IMAGE GENERATOR
+// =====================================
+
+const imageGeneratorForm = document.getElementById("imageGeneratorForm");
+
+if (imageGeneratorForm) {
+    imageGeneratorForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const prompt = document.getElementById("imagePrompt").value.trim();
+
+        const button = document.getElementById("generateImageBtn");
+        const result = document.getElementById("imageGeneratorResult");
+        const imageContainer = document.getElementById("generatedImageContainer");
+        const generatedImage = document.getElementById("generatedImage");
+        const downloadLink = document.getElementById("downloadGeneratedImage");
+
+        if (!prompt) {
+            showMessage(
+                "imageGeneratorResult",
+                "Please enter an image description.",
+                "error"
+            );
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Generating Image...";
+
+        imageContainer.classList.add("hidden");
+
+        showMessage(
+            "imageGeneratorResult",
+            "Your image is being generated. Please wait...",
+            "success"
+        );
+
+        try {
+            const response = await fetch("/api/generate-image", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    prompt: prompt
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "AI image generation failed."
+                );
+            }
+
+            if (!data.image_url) {
+                throw new Error("The backend did not return an image URL.");
+            }
+
+            generatedImage.src = data.image_url;
+
+            downloadLink.href = data.image_url;
+
+            imageContainer.classList.remove("hidden");
+
+            showMessage(
+                "imageGeneratorResult",
+                "<h3>Image Generated Successfully!</h3><p>Your AI-generated image is ready.</p>",
+                "success"
+            );
+
+        } catch (error) {
+            showMessage(
+                "imageGeneratorResult",
+                error.message || "Unable to generate image. Please try again.",
+                "error"
+            );
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "✦ Generate Image";
+        }
+    });
+}
+
+// =====================================
+// 11. SIDEBAR NAVIGATION
 // =====================================
 
 document.querySelectorAll(".sidebar nav a").forEach(link => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
         showPage(link.dataset.page);
     });
 });
 
 // =====================================
-// 11. START APPLICATION
+// 12. START APPLICATION
 // =====================================
 
 checkServer();
