@@ -1,3 +1,52 @@
+/*
+================================================================================
+DISCOSYNTH AI - FRONTEND STYLESHEET
+================================================================================
+
+DESCRIPTION:
+    Styles for the DiscoSynth AI single-page frontend. Built with a custom
+    CSS design system (no framework) using CSS variables for theming.
+
+COLOR PALETTE (CSS variables in :root):
+    --navy       #101d36   - Sidebar background
+    --navy-light #1d3153   - Sidebar hover state
+    --blue       #3978f6   - Primary brand / buttons / links
+    --blue-dark  #245bd1   - Primary button hover
+    --background #f4f7fc   - Page background
+    --white      #ffffff   - Card backgrounds
+    --text       #202d42   - Primary text
+    --muted      #718096   - Secondary / helper text
+    --green      #16a36a   - Success / Relevant
+    --orange     #f59e0b   - Warning / Not Relevant
+    --border     #e7edf5   - Card borders
+    --shadow     rgba(...) - Card drop shadow
+
+LAYOUT:
+    .app-container   - Flex row: fixed sidebar + flex main content
+    .sidebar         - Fixed-width left navigation (255px desktop)
+    .main-content    - Scrollable content area to the right
+    .page            - Each section (hidden by default, .active shows it)
+    .panel           - White card container for forms and content
+
+COMPONENTS:
+    .brand           - App logo/title in the sidebar
+    .stat-card       - Dashboard metric cards (4 per row on desktop)
+    .content-grid    - 2-column grid for panels
+    .form-grid       - 2-column grid for form fields
+    .result-box      - Success/error message boxes
+    .upload-area     - Dashed drag-and-drop style file upload zone
+    .action-btn      - Full-width quick action buttons
+    .primary-btn     - Primary blue call-to-action button
+
+CHARTS:
+    Canvas elements (#overviewChart, #analyticsChart, #documentChart)
+    are styled with fixed height and responsive width.
+
+RESPONSIVE BREAKPOINTS:
+    1100px - Stats grid collapses to 2 columns
+     850px - Sidebar narrows, content grid to 1 column
+     750px - App stacks vertically (mobile), sidebar becomes full-width
+*/
 
 /* =========================================
    DISCOSYNTH AI - MODERN LEGAL TECH UI

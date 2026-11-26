@@ -1,6 +1,54 @@
+"""
+================================================================================
+DISCOSYNTH AI - FLASK BACKEND API
+================================================================================
+
+DESCRIPTION:
+    DiscoSynth AI backend is a Flask REST API that powers the legal
+    intelligence frontend. It loads a trained Random Forest classifier
+    (serialized by backend/model.py) and exposes endpoints for:
+
+      * Single document classification
+      * Synthetic legal metadata generation
+      * Batch CSV classification
+      * Analytics dashboard data
+      * Generative AI image generation (Stability AI)
+      * File downloads for generated results
+
+ARCHITECTURE:
+    Flask application with CORS enabled. The trained model is loaded once at
+    startup from models/DiscoSynth_AI_Model.pkl. All prediction endpoints use
+    this in-memory model object.
+
+ENDPOINTS:
+    GET  /                         - Serves the frontend index.html
+    GET  /<path:filename>          - Serves static frontend assets
+    GET  /api/health               - Health check + active model list
+    POST /api/generate             - Generate synthetic data + classify it
+    POST /api/classify             - Classify a single document
+    GET  /api/analytics            - Aggregated classification statistics
+    POST /api/batch                - Classify an uploaded CSV in batch
+    POST /api/generate-image       - Generate an image via Stability AI
+    GET  /api/generated-image/<f>  - Serve a generated image file
+    GET  /api/download/<filename>  - Download a generated CSV file
+
+INPUT FEATURES (6):
+    Document_Type, Confidentiality, Keywords, File_Size_KB, Case_Related,
+    Privilege_Flag
+
+ENVIRONMENT VARIABLES (.env):
+    STABILITY_API_KEY   - Required for /api/generate-image (optional overall)
+
+RUN:
+    python3 app.py      (starts on http://127.0.0.1:5000)
+
+PREREQUISITE:
+    Run backend/model.py first to create models/DiscoSynth_AI_Model.pkl
+"""
 
 import os
 import uuid
+import joblib
 import pandas as pd
 import requests
 
@@ -19,33 +67,40 @@ from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
 from data_generator import generate_synthetic_data
-from model import GenAIClassifier
 
 
 # =====================================
 # 1. APPLICATION CONFIGURATION
 # =====================================
+# Paths are resolved relative to this file so the app runs from any CWD.
+# FRONTEND_DIR points to the sibling frontend/ directory served by Flask.
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = BASE_DIR.parent
 FRONTEND_DIR = PROJECT_DIR / "frontend"
 
-MODEL_DIR = BASE_DIR / "models"
+# Path to the serialized Random Forest pipeline produced by model.py
+MODEL_PATH = BASE_DIR / "models" / "DiscoSynth_AI_Model.pkl"
+
+# Directory for generated CSV results and metrics
 OUTPUT_DIR = BASE_DIR / "outputs"
 
 OUTPUT_DIR.mkdir(exist_ok=True)
-MODEL_DIR.mkdir(exist_ok=True)
 
-# Load environment variables
+# Load environment variables from backend/.env (never committed to git)
 load_dotenv(BASE_DIR / ".env")
 
+# Stability AI key for the generative image endpoint
 STABILITY_API_KEY = os.getenv("STABILITY_API_KEY")
 
+# Flask app with CORS so the browser-based frontend can call it
 app = Flask(__name__)
 CORS(app)
 
+# Cap upload size at 10 MB to prevent abuse
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
+# The six features the classifier expects (must match model.py)
 FEATURES = [
     "Document_Type",
     "Confidentiality",
@@ -55,6 +110,7 @@ FEATURES = [
     "Privilege_Flag"
 ]
 
+# Allowed document type values (validated on classify / batch)
 DOCUMENT_TYPES = [
     "Contract",
     "Email",
@@ -65,12 +121,18 @@ DOCUMENT_TYPES = [
 ]
 
 
-# Load Generative AI classifier
-model = GenAIClassifier()
-model.fit(pd.DataFrame(columns=FEATURES))
+# Load trained Random Forest model at startup.
+# If the pickle is missing, fail fast with a clear message telling the
+# operator to run model.py first.
+if not MODEL_PATH.exists():
+    raise FileNotFoundError(
+        "AI model not found. Run python3 model.py first."
+    )
+
+model = joblib.load(MODEL_PATH)
 
 print("DiscoSynth AI backend started!")
-print("Generative AI classifier loaded successfully!")
+print("Random Forest model loaded successfully!")
 
 if STABILITY_API_KEY:
     print("Stability AI API key loaded successfully!")
@@ -104,12 +166,17 @@ def frontend_files(filename):
 
 @app.route("/api/health", methods=["GET"])
 def health():
+    """
+    Health check endpoint.
+    Returns backend status and the list of active AI models.
+    Used by the frontend to confirm the server is reachable.
+    """
 
     return jsonify({
         "status": "success",
         "message": "DiscoSynth AI backend is running",
         "models": [
-            "Generative AI (LLM) Classifier",
+            "Random Forest Classifier",
             "Stability AI Stable Image Core"
         ]
     })
@@ -121,6 +188,13 @@ def health():
 
 @app.route("/api/generate", methods=["POST"])
 def generate_data():
+    """
+    Generate synthetic legal metadata and classify each record.
+
+    Request body (JSON): { "number": <int 10-1000> }
+    Response: summary counts, first 20 records, and a download URL for the
+    full CSV written to outputs/.
+    """
 
     try:
         data = request.get_json(silent=True) or {}
@@ -178,6 +252,14 @@ def generate_data():
 
 @app.route("/api/classify", methods=["POST"])
 def classify_document():
+    """
+    Classify a single legal document.
+
+    Request body (JSON) must contain all six FEATURES.
+    Validates Document_Type and Confidentiality against allowed values,
+    and File_Size_KB within [1, 100000].
+    Returns the predicted class (Relevant / Not Relevant) and confidence.
+    """
 
     try:
         data = request.get_json(silent=True) or {}
@@ -225,7 +307,7 @@ def classify_document():
         }])
 
         prediction = model.predict(sample)[0]
-        probabilities = model.predict_proba(sample).iloc[0].tolist()
+        probabilities = model.predict_proba(sample)[0]
 
         confidence = float(max(probabilities) * 100)
 
@@ -257,6 +339,12 @@ def classify_document():
 
 @app.route("/api/analytics", methods=["GET"])
 def analytics():
+    """
+    Aggregated classification statistics for the analytics dashboard.
+
+    Generates 1000 synthetic records, classifies them with the model, and
+    returns counts by classification and by document type.
+    """
 
     try:
         df = generate_synthetic_data(1000)
@@ -295,6 +383,14 @@ def analytics():
 
 @app.route("/api/batch", methods=["POST"])
 def batch_classification():
+    """
+    Batch classify an uploaded CSV file.
+
+    Multipart form upload with key "file". The CSV must contain all six
+    FEATURES as columns. Up to 10,000 records are supported. Each row is
+    classified and the results (with a Predicted_Classification column) are
+    written to outputs/ and offered for download.
+    """
 
     try:
         if "file" not in request.files:
@@ -387,6 +483,13 @@ def batch_classification():
 
 @app.route("/api/generate-image", methods=["POST"])
 def generate_image():
+    """
+    Generate an AI image from a text prompt using Stability AI.
+
+    Requires STABILITY_API_KEY in backend/.env.
+    Request body (JSON): { "prompt": "<text description>" }
+    Saves the returned PNG to outputs/ and provides a URL to view/download it.
+    """
 
     try:
         if not STABILITY_API_KEY:
@@ -481,6 +584,12 @@ def generate_image():
 
 @app.route("/api/generated-image/<filename>", methods=["GET"])
 def view_generated_image(filename):
+    """
+    Serve a previously generated AI image by filename.
+
+    Only files prefixed with "ai_image_" are allowed (path traversal guard).
+    Returns the PNG with the correct mimetype, or 404 if missing.
+    """
 
     safe_name = secure_filename(filename)
 
@@ -510,6 +619,12 @@ def view_generated_image(filename):
 
 @app.route("/api/download/<filename>", methods=["GET"])
 def download_file(filename):
+    """
+    Download a generated CSV result file (e.g. from /api/generate or /api/batch).
+
+    Only files ending in ".csv" are served, from outputs/. Returns 404 if the
+    file does not exist or the name is unsafe.
+    """
 
     safe_name = secure_filename(filename)
     file_path = OUTPUT_DIR / safe_name
@@ -530,6 +645,8 @@ def download_file(filename):
 # =====================================
 # 11. RUN FLASK SERVER
 # =====================================
+# Entry point: starts the Flask development server on port 5000.
+# In production, serve this app with gunicorn instead (see requirements.txt).
 
 if __name__ == "__main__":
 

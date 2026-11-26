@@ -1,3 +1,44 @@
+"""
+================================================================================
+DISCOSYNTH AI - SYNTHETIC LEGAL DATA GENERATOR
+================================================================================
+
+DESCRIPTION:
+    Generates realistic-looking synthetic legal document metadata for training,
+    testing, and demonstration of the DiscoSynth AI classifier. No real legal
+    records are used, so there are no privacy or confidentiality concerns.
+
+OUTPUT COLUMNS:
+    - Document_ID      : Sequential identifier (DOC0001, DOC0002, ...)
+    - Document_Type    : One of Contract, Email, Court Filing, Financial Record,
+                         Legal Notice, Evidence
+    - Sender           : Fake email address (Faker)
+    - Recipient        : Fake email address (Faker)
+    - Date             : Random date within the last 3 years
+    - Confidentiality  : Low, Medium, or High
+    - Keywords         : Three comma-separated legal keywords relevant to the
+                         document type
+    - File_Size_KB     : Random integer between 50 and 5000
+    - Case_Related     : Boolean (probability varies by document type)
+    - Privilege_Flag   : Boolean (25% chance for Email documents only)
+    - Classification   : "Relevant" or "Not Relevant" (derived from a scoring
+                         heuristic based on the fields above)
+
+CLASSIFICATION HEURISTIC:
+    A relevance score is computed:
+      +2 if Case_Related
+      +2 if Document_Type in [Court Filing, Evidence, Legal Notice]
+      +1 if Document_Type in [Contract, Financial Record]
+      -1 if Privilege_Flag
+    Classification = "Relevant" if score >= 2 else "Not Relevant"
+
+FUNCTIONS:
+    generate_synthetic_data(number) -> pandas.DataFrame
+    get_dataset_summary(df) -> dict
+
+USAGE:
+    python3 data_generator.py   (generates 100 records and saves a CSV)
+"""
 
 import pandas as pd
 import numpy as np
@@ -50,7 +91,7 @@ LEGAL_KEYWORDS = {
     ]
 }
 
-# Case-related probabilities
+# Case-related probabilities (likelihood a document of this type is case-related)
 CASE_PROBABILITIES = {
     "Contract": 0.85,
     "Email": 0.65,
@@ -77,19 +118,19 @@ def generate_synthetic_data(number):
         # Select document type
         doc_type = random.choice(DOCUMENT_TYPES)
 
-        # Generate case-related status
+        # Generate case-related status (type-dependent probability)
         is_case_related = (
             np.random.random() <
             CASE_PROBABILITIES[doc_type]
         )
 
-        # Generate privilege status
+        # Generate privilege status (only Email documents can be privileged)
         is_privileged = (
             doc_type == "Email"
             and random.random() < 0.25
         )
 
-        # Generate legal keywords
+        # Generate legal keywords (3 sampled for the selected document type)
         keywords = random.sample(
             LEGAL_KEYWORDS[doc_type], 3
         )
@@ -116,7 +157,7 @@ def generate_synthetic_data(number):
         if is_privileged:
             score -= 1
 
-        # Generate classification
+        # Generate classification based on score threshold
         classification = (
             "Relevant" if score >= 2
             else "Not Relevant"

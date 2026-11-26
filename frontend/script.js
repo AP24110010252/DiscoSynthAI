@@ -1,3 +1,39 @@
+/**
+ * ==============================================================================
+ * DISCOSYNTH AI - FRONTEND APPLICATION LOGIC
+ * ==============================================================================
+ *
+ * DESCRIPTION:
+ *   Single-page frontend for the DiscoSynth AI legal intelligence platform.
+ *   Communicates with the Flask backend at http://127.0.0.1:5000 via fetch().
+ *
+ * PAGES (sidebar navigation):
+ *   dashboard       - Welcome card, overview stats, quick actions
+ *   generator       - Synthetic data generator (POST /api/generate)
+ *   classifier      - Single document classification (POST /api/classify)
+ *   batch           - Batch CSV classification (POST /api/batch)
+ *   analytics       - Classification & document-type statistics (GET /api/analytics)
+ *   image-generator - AI image generation via Stability AI (POST /api/generate-image)
+ *
+ * GLOBAL STATE:
+ *   overviewChart, analyticsChart, documentChart - Chart.js instances
+ *
+ * KEY FUNCTIONS:
+ *   showPage(pageId)          - Switches the active page section
+ *   showMessage(id, msg, type)- Renders a success/error result box
+ *   createTable(id, records)  - Renders an HTML table from record objects
+ *   checkServer()             - Polls /api/health for connectivity
+ *   loadAnalytics()           - Fetches /api/analytics and updates stats
+ *   drawCharts(data)          - Renders Chart.js charts from analytics data
+ *
+ * BACKEND ENDPOINTS USED:
+ *   GET  /api/health
+ *   POST /api/generate
+ *   POST /api/classify
+ *   POST /api/batch
+ *   GET  /api/analytics
+ *   POST /api/generate-image
+ */
 
 let overviewChart = null;
 let analyticsChart = null;
